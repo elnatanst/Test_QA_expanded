@@ -1,0 +1,72 @@
+{
+  "run_id": "fa3dbf15-c80d-480a-ae5d-23bd22000dbe",
+  "device": "greenlee",
+  "unit": "A",
+  "status": "success",
+  "started_at_utc": "2026-12-05T20:58:47.875845+00:00",
+  "finished_at_utc": "2026-12-05T20:58:47.878761+00:00",
+  "configuration": {
+    "count": 3,
+    "host": "127.0.0.1",
+    "port": 54766,
+    "command": "MEASURE_GREENLEE -get_measurement",
+    "client_timeout_seconds": 3,
+    "results_directory": "examples/sample_results",
+    "measurement": {
+      "voltage_v": [
+        1.0,
+        10.0
+      ],
+      "resistance_ohm": [
+        0.1,
+        100.0
+      ]
+    },
+    "error_every_n_attempts": 0,
+    "reference_current_a": 10.0,
+    "synthetic_scale_a_per_unit": 26.3
+  },
+  "attempt_count": 3,
+  "valid_sample_count": 3,
+  "missed_schedule_count": 0,
+  "attempts": [
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.0005052910128142685,
+      "measurement": "2.5994410876254186 A"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.0014184160099830478,
+      "measurement": "0.15515434745392268 A"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.0019000000029336661,
+      "measurement": "0.11267332597086799 A"
+    }
+  ],
+  "measurements": [
+    "2.5994410876254186 A",
+    "0.15515434745392268 A",
+    "0.11267332597086799 A"
+  ],
+  "statistics": {
+    "mean": 0.9557562536834031,
+    "median": 0.15515434745392268,
+    "standard_deviation": 1.423631284530796,
+    "minimum": 0.11267332597086799,
+    "maximum": 2.5994410876254186,
+    "coefficient_of_variation_percent": 148.95338419646663
+  },
+  "accuracy": {
+    "benchmark_type": "simulated",
+    "comparison_method": "per_sample_mape",
+    "reference_current_a": 10.0,
+    "synthetic_scale_a_per_unit": 26.3,
+    "mean_current_a": 25.1363894718735,
+    "mean_error_a": 15.1363894718735,
+    "mean_absolute_error_a": 23.773810931158838,
+    "mean_absolute_percentage_error": 237.73810931158837
+  }
+}

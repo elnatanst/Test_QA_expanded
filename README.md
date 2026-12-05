@@ -1,54 +1,46 @@
-# Ammeter Emulators
+# Ammeter Testing Framework
 
-This project provides emulators for different types of ammeters: Greenlee, ENTES, and CIRCUTOR. Each ammeter emulator runs on a separate thread and can respond to current measurement requests.
+A Python test framework for the Greenlee, ENTES, and CIRCUTOR ammeter emulators. It collects a fixed number of readings or samples on a schedule, calculates summary statistics, and saves each test run as a JSON report with a unique ID and a text log.
 
-## Project Structure
+## Quick start
 
-- `Ammeters/`
-  - `main.py`: Main script to start the ammeter emulators and request current measurements.
-  - `Circutor_Ammeter.py`: Emulator for the CIRCUTOR ammeter.
-  - `Entes_Ammeter.py`: Emulator for the ENTES ammeter.
-  - `Greenlee_Ammeter.py`: Emulator for the Greenlee ammeter.
-  - `base_ammeter.py`: Base class for all ammeter emulators.
-  - `client.py`: Client to request current measurements from the ammeter emulators.
-- `config/`
-  - `config.yaml`: Configuration file for the ammeter emulators.
-- `examples/`
-  - `run_test.py`: super lyze example for run test **don't use it**.
-- `src/`
-  - `testing/`
-    - `AmmeterTester.py`: Class to test the ammeter emulators.
-  - `utils/`
-    - `config.py`: Configuration settings.
-    - `logger.py`: Logging setup.
-    - `Utils.py`: Utility functions, including `generate_random_float`.
+Requires **Python 3.10 or later**. No external packages are needed. Run these commands from the repository root.
 
-## Usage
+Start the emulators in one terminal and leave it running:
 
-# Ammeter Emulators
-
-## Greenlee Ammeter
-
-- **Port**: 5000
-- **Command**: `MEASURE_GREENLEE -get_measurement`
-- **Measurement Logic**: Calculates current using voltage (1V - 10V) and (0.1Ω - 100Ω).
-- **Measurement method** : Ohm's Law: I = V / R
-
-## ENTES Ammeter
-
-- **Port**: 5001
-- **Command**: `MEASURE_ENTES -get_data`
-- **Measurement Logic**: Calculates current using magnetic field strength (0.01T - 0.1T) and calibration factor (500 - 2000).
-- **Measurement method** : Hall Effect: I = B * K
-
-## CIRCUTOR Ammeter
-
-- **Port**: 5002
-- **Command**: `MEASURE_CIRCUTOR -get_measurement`
-- **Measurement Logic**: Calculates current using voltage values (0.1V - 1.0V) over a number of samples and a random time step (0.001s - 0.01s).
-- **Measurement method** : Rogowski Coil Integration: I = ∫V dt
-
-To start the ammeter emulators and request current measurements, run the `main.py` script:
 ```sh
 python main.py
 ```
+
+In a second terminal, collect three readings from each meter, list the saved runs, and generate a Greenlee chart:
+
+```sh
+python -m examples.run_tests --count 3
+python -m examples.show_results --list
+python -m examples.visualize_results --ammeter greenlee
+```
+
+Open the generated `results/visualizations/greenlee.html` in a browser. Use `python3` in place of `python` if that is how Python is installed on your system. For timed sampling, error simulation, configuration, and report comparison, see the [full usage guide](README_SUBMISSION.md).
+
+## Sample results
+
+| Emulator | Unit | Example |
+| --- | --- | --- |
+| Greenlee | A | [Three-reading report](examples/sample_results/runs/fa3dbf15-c80d-480a-ae5d-23bd22000dbe.json) |
+| ENTES | A | [Three-reading report](examples/sample_results/runs/3ad51915-f485-4165-8967-0eaf6a0205db.json) |
+| CIRCUTOR | V·s | [Three-reading report](examples/sample_results/runs/8cce1380-611a-415a-8721-20ca9f12ef8b.json) |
+
+Each report includes run settings, individual attempts, and the mean, median, sample standard deviation, minimum, and maximum when available. The optional accuracy comparison uses a simulated reference and synthetic scales. It cannot establish the accuracy of a physical meter.
+
+## Tests
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+## Exercise documentation
+
+- [Exercise specification](Exam/ammeter-test-specification.md)
+- [Fixes to the supplied source code](Exam/SOURCE_CODE_FIXES.md)
+- [Implemented features and design decisions](Exam/IMPLEMENTED_FEATURES.md)
+- [Original starter README](Exam/STARTER_README.md)

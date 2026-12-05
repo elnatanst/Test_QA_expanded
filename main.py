@@ -1,37 +1,82 @@
+from queue import Empty, Queue
+import random
+import sys
 import threading
-import time
 
 from Ammeters.Circutor_Ammeter import CircutorAmmeter
 from Ammeters.Entes_Ammeter import EntesAmmeter
 from Ammeters.Greenlee_Ammeter import GreenleeAmmeter
-from Ammeters.client import request_current_from_ammeter
+from src.utils.config import load_config
 
 
-def run_greenlee_emulator():
-    greenlee = GreenleeAmmeter(5001)
-    greenlee.start_server()
+def run_greenlee_emulator(config):
+    settings = config["ammeters"]["greenlee"]
+    GreenleeAmmeter(
+        port=settings["port"],
+        command=settings["command"],
+        host=config["host"],
+        timeout=config["server_timeout_seconds"],
+        unit=settings["unit"],
+        measurement=settings["measurement"],
+    ).start_server()
 
-def run_entes_emulator():
-    entes = EntesAmmeter(5002)
-    entes.start_server()
 
-def run_circutor_emulator():
-    circutor = CircutorAmmeter(5003)
-    circutor.start_server()
+def run_entes_emulator(config):
+    settings = config["ammeters"]["entes"]
+    EntesAmmeter(
+        port=settings["port"],
+        command=settings["command"],
+        host=config["host"],
+        timeout=config["server_timeout_seconds"],
+        unit=settings["unit"],
+        measurement=settings["measurement"],
+    ).start_server()
+
+
+def run_circutor_emulator(config):
+    settings = config["ammeters"]["circutor"]
+    CircutorAmmeter(
+        port=settings["port"],
+        command=settings["command"],
+        host=config["host"],
+        timeout=config["server_timeout_seconds"],
+        unit=settings["unit"],
+        measurement=settings["measurement"],
+    ).start_server()
+
+
+def main():
+    config = load_config()
+    random.seed(config["random_seed"])
+    failures = Queue()
+
+    def run_emulator(name, start_emulator):
+        try:
+            start_emulator(config)
+        except OSError as error:
+            failures.put(f"{name} server failed: {error}")
+
+    for name, start_emulator in (
+        ("Greenlee", run_greenlee_emulator),
+        ("ENTES", run_entes_emulator),
+        ("CIRCUTOR", run_circutor_emulator),
+    ):
+        threading.Thread(
+            target=run_emulator, args=(name, start_emulator), daemon=True
+        ).start()
+    try:
+        # A short timeout keeps Ctrl+C responsive on Windows.
+        while True:
+            try:
+                failure = failures.get(timeout=0.2)
+            except Empty:
+                continue
+            print(failure, file=sys.stderr)
+            return 1
+    except KeyboardInterrupt:
+        print("Stopping ammeter servers.")
+        return 0
+
 
 if __name__ == "__main__":
-    # Start each ammeter in a separate thread
-    threading.Thread(target=run_greenlee_emulator, daemon=True).start()
-    threading.Thread(target=run_entes_emulator, daemon=True).start()
-    threading.Thread(target=run_circutor_emulator, daemon=True).start()
-
-    # This section is commented out because it shouldn't work.
-    # Read the README.md file as well as the source code if you need, and fix the problem.
-
-    # Wait for the servers to start, if you have problem restarting the servers between runs try increasing sleep time.
-    time.sleep(5)
-    # request_current_from_ammeter(5001, b'MEASURE_GREENLEE')  # Request from Greenlee Ammeter
-    # request_current_from_ammeter(5002, b'MEASURE_ENTES')  # Request from ENTES Ammeter
-    # request_current_from_ammeter(5003, b'MEASURE_CIRCUTOR')  # Request from CIRCUTOR Ammeter
-
-    pass
+    raise SystemExit(main())

@@ -1,0 +1,72 @@
+{
+  "run_id": "3ad51915-f485-4165-8967-0eaf6a0205db",
+  "device": "entes",
+  "unit": "A",
+  "status": "success",
+  "started_at_utc": "2026-12-05T20:58:47.879393+00:00",
+  "finished_at_utc": "2026-12-05T20:58:47.880563+00:00",
+  "configuration": {
+    "count": 3,
+    "host": "127.0.0.1",
+    "port": 54767,
+    "command": "MEASURE_ENTES -get_data",
+    "client_timeout_seconds": 3,
+    "results_directory": "examples/sample_results",
+    "measurement": {
+      "magnetic_field_t": [
+        0.01,
+        0.1
+      ],
+      "calibration_a_per_t": [
+        500,
+        2000
+      ]
+    },
+    "error_every_n_attempts": 0,
+    "reference_current_a": 10.0,
+    "synthetic_scale_a_per_unit": 0.1454545
+  },
+  "attempt_count": 3,
+  "valid_sample_count": 3,
+  "missed_schedule_count": 0,
+  "attempts": [
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.00015249999705702066,
+      "measurement": "56.923444801289605 A"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.00042749999556690454,
+      "measurement": "26.13067327873594 A"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.0006968329835217446,
+      "measurement": "37.33516884858602 A"
+    }
+  ],
+  "measurements": [
+    "56.923444801289605 A",
+    "26.13067327873594 A",
+    "37.33516884858602 A"
+  ],
+  "statistics": {
+    "mean": 40.12976230953719,
+    "median": 37.33516884858602,
+    "standard_deviation": 15.58544221281646,
+    "minimum": 26.13067327873594,
+    "maximum": 56.923444801289605,
+    "coefficient_of_variation_percent": 38.837614069576595
+  },
+  "accuracy": {
+    "benchmark_type": "simulated",
+    "comparison_method": "per_sample_mape",
+    "reference_current_a": 10.0,
+    "synthetic_scale_a_per_unit": 0.1454545,
+    "mean_current_a": 5.8370545118525765,
+    "mean_error_a": -4.1629454881474235,
+    "mean_absolute_error_a": 4.1629454881474235,
+    "mean_absolute_percentage_error": 41.62945488147423
+  }
+}
