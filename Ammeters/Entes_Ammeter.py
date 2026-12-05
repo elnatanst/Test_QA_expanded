@@ -9,8 +9,9 @@ class EntesAmmeter(AmmeterEmulatorBase):
         return b'MEASURE_ENTES -get_data'
 
     def measure_current(self) -> float:
-        magnetic_field = generate_random_float(0.01, 0.1)  # Magnetic field strength (0.01T - 0.1T)
-        calibration_factor = generate_random_float(500, 2000)  # Calibration factor (500 - 2000)
+        field_range = self.measurement.get("magnetic_field_t", (0.01, 0.1))
+        calibration_range = self.measurement.get("calibration_a_per_t", (500, 2000))
+        magnetic_field = generate_random_float(*field_range)
+        calibration_factor = generate_random_float(*calibration_range)
         current = magnetic_field * calibration_factor
-        print(f"ENTES Ammeter - Magnetic Field: {magnetic_field}T, Calibration Factor: {calibration_factor}, Current: {current}A")
         return current

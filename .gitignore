@@ -1,3 +1,7 @@
-# Generated Python bytecode
+# Local archives and generated run output
+/local_archive/
+/results/
+
+# Python bytecode
 __pycache__/
 *.py[cod]

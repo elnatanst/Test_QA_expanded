@@ -1,0 +1,205 @@
+{
+  "run_id": "23a0ea77-a4e0-4fa1-8971-7392b858f964",
+  "device": "entes",
+  "unit": "A",
+  "status": "success",
+  "started_at_utc": "2026-12-05T22:30:47.608491+00:00",
+  "finished_at_utc": "2026-12-05T22:30:47.612829+00:00",
+  "configuration": {
+    "count": 24,
+    "host": "127.0.0.1",
+    "port": 59489,
+    "command": "MEASURE_ENTES -get_data",
+    "client_timeout_seconds": 3,
+    "results_directory": "results",
+    "measurement": {
+      "magnetic_field_t": [
+        0.01,
+        0.1
+      ],
+      "calibration_a_per_t": [
+        500,
+        2000
+      ]
+    },
+    "statistical_metrics": [
+      "mean",
+      "median",
+      "standard_deviation",
+      "minimum",
+      "maximum"
+    ],
+    "error_every_n_attempts": 0,
+    "reference_current_a": 10.0,
+    "synthetic_scale_a_per_unit": 0.1454545
+  },
+  "attempt_count": 24,
+  "valid_sample_count": 24,
+  "missed_schedule_count": 0,
+  "statistics": {
+    "mean": 66.79445738114372,
+    "median": 60.158602028691654,
+    "standard_deviation": 41.02823271958584,
+    "minimum": 10.375917648330768,
+    "maximum": 144.62333259141235,
+    "coefficient_of_variation_percent": 61.42460666379817
+  },
+  "accuracy": {
+    "benchmark_type": "simulated",
+    "comparison_method": "per_sample_mape",
+    "reference_current_a": 10.0,
+    "synthetic_scale_a_per_unit": 0.1454545,
+    "mean_current_a": 9.715554401145567,
+    "mean_error_a": -0.28444559885443255,
+    "mean_absolute_error_a": 5.077513644292057,
+    "mean_absolute_percentage_error": 50.77513644292056
+  },
+  "attempts": [
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.00011829199502244592,
+      "measurement": "70.38723170312899 A"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.000745291996281594,
+      "measurement": "35.27074354311677 A"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.001032333995681256,
+      "measurement": "64.82273105626942 A"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.0012655419996008277,
+      "measurement": "96.5882476207135 A"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.001452249998692423,
+      "measurement": "40.48368070461062 A"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.001618667010916397,
+      "measurement": "26.415479182040563 A"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.0017818339983932674,
+      "measurement": "144.62333259141235 A"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.001914708991535008,
+      "measurement": "91.80687601060028 A"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.002056124998489395,
+      "measurement": "142.8654921761082 A"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.0021744999976363033,
+      "measurement": "16.781254258677908 A"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.0023112089838832617,
+      "measurement": "34.61355648352768 A"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.0024455839884467423,
+      "measurement": "55.49447300111389 A"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.0025655000063125044,
+      "measurement": "86.38613491558682 A"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.0027010839839931577,
+      "measurement": "75.43639855338208 A"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.0028382919845171273,
+      "measurement": "109.68906986442691 A"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.0029768339882139117,
+      "measurement": "29.438129373454686 A"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.003108083998085931,
+      "measurement": "54.11448364856442 A"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.0032394169829785824,
+      "measurement": "115.62909454067115 A"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.003376999986357987,
+      "measurement": "38.088405088028374 A"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.0035054170002695173,
+      "measurement": "126.1487580218735 A"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.003646500001195818,
+      "measurement": "10.375917648330768 A"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.0037642919924110174,
+      "measurement": "28.63375472131149 A"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.0038955839991103858,
+      "measurement": "92.11783765022345 A"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.004049417009809986,
+      "measurement": "16.855894790275542 A"
+    }
+  ],
+  "measurements": [
+    "70.38723170312899 A",
+    "35.27074354311677 A",
+    "64.82273105626942 A",
+    "96.5882476207135 A",
+    "40.48368070461062 A",
+    "26.415479182040563 A",
+    "144.62333259141235 A",
+    "91.80687601060028 A",
+    "142.8654921761082 A",
+    "16.781254258677908 A",
+    "34.61355648352768 A",
+    "55.49447300111389 A",
+    "86.38613491558682 A",
+    "75.43639855338208 A",
+    "109.68906986442691 A",
+    "29.438129373454686 A",
+    "54.11448364856442 A",
+    "115.62909454067115 A",
+    "38.088405088028374 A",
+    "126.1487580218735 A",
+    "10.375917648330768 A",
+    "28.63375472131149 A",
+    "92.11783765022345 A",
+    "16.855894790275542 A"
+  ]
+}

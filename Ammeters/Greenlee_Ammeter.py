@@ -9,8 +9,9 @@ class GreenleeAmmeter(AmmeterEmulatorBase):
         return b'MEASURE_GREENLEE -get_measurement'
 
     def measure_current(self) -> float:
-        voltage = generate_random_float(1.0, 10.0)  # Random voltage (1V - 10V)
-        resistance = generate_random_float(0.1, 100.0)  # Random resistance (0.1Ω - 100Ω)
+        voltage_range = self.measurement.get("voltage_v", (1.0, 10.0))
+        resistance_range = self.measurement.get("resistance_ohm", (0.1, 100.0))
+        voltage = generate_random_float(*voltage_range)
+        resistance = generate_random_float(*resistance_range)
         current = voltage / resistance
-        print(f"Greenlee Ammeter - Voltage: {voltage}V, Resistance: {resistance}Ω, Current: {current}A")
         return current
