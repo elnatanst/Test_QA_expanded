@@ -26,9 +26,8 @@ class AmmeterEmulatorBase(ABC):
             s.listen()
             print(f"{self.__class__.__name__} is running on port {self.port}")
             while True:
-                conn, addr = s.accept()
+                conn, _ = s.accept()
                 with conn:
-                    print(f"Connected by {addr}")
                     conn.settimeout(self.timeout)
                     data = b""
                     try:

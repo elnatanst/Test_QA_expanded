@@ -25,6 +25,7 @@ class TestLogger:
             log_dir / f"{self._test_name}.log", encoding="utf-8"
         )
         terminal_handler = logging.StreamHandler(sys.stdout)
+        terminal_handler.setLevel(logging.INFO)
         file_handler.setFormatter(formatter)
         terminal_handler.setFormatter(formatter)
         logger.addHandler(file_handler)

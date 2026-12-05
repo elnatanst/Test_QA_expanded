@@ -1,7 +1,10 @@
 import argparse
 import json
 from pathlib import Path
-from statistics import mean
+
+import pandas as pd
+
+from src.testing.run_data import iter_attempts
 from src.utils.config import load_config
 
 RESULTS_DIR = Path(load_config()["results_directory"]) / "runs"
@@ -16,20 +19,38 @@ def load_run(run_id):
 
 
 def load_runs():
-    if not RESULTS_DIR.exists():
-        return []
-    with_results = []
     for result_file in RESULTS_DIR.glob("*.json"):
         with result_file.open(encoding="utf-8") as file:
-            with_results.append(json.load(file))
-    return with_results
+            report = json.load(file)
+        # Legacy reports embed samples. Release them before reading the next file.
+        report.pop("attempts", None)
+        report.pop("measurements", None)
+        yield report
 
 
-def compare_runs(ammeter, runs):
+def compare_runs(ammeter, runs, csv_path=None):
     runs = [run for run in runs if run["device"] == ammeter]
     runs.sort(key=lambda run: run["finished_at_utc"])
     if not runs:
         print(f"No saved runs found for {ammeter}.")
+        return
+
+    if csv_path:
+        table = pd.DataFrame.from_records(
+            [
+                {
+                    "run_id": run["run_id"], "finished_at_utc": run["finished_at_utc"],
+                    "status": run["status"], "unit": run["unit"],
+                    "valid_sample_count": run["valid_sample_count"],
+                    "attempt_count": run["attempt_count"],
+                    "missed_schedule_count": run["missed_schedule_count"],
+                    **run["statistics"],
+                }
+                for run in runs
+            ]
+        )
+        table.to_csv(csv_path, index=False)
+        print(f"Saved: {csv_path}")
         return
 
     print(f"Ammeter: {ammeter}")
@@ -42,34 +63,42 @@ def compare_runs(ammeter, runs):
 
 
 def summarize_benchmarks(runs):
-    groups = {}
+    records = []
     for run in runs:
         accuracy = run.get("accuracy", {})
         if (
             accuracy.get("comparison_method") == "per_sample_mape"
             and accuracy.get("mean_absolute_percentage_error") is not None
         ):
-            reference = accuracy["reference_current_a"]
-            key = (run["device"], run["unit"], accuracy["synthetic_scale_a_per_unit"])
-            groups.setdefault(reference, {}).setdefault(key, []).append(run)
-
-    summaries = {}
-    for reference, variants in sorted(groups.items()):
-        rows = []
-        for (device, unit, scale), device_runs in sorted(variants.items()):
-            accuracies = [run["accuracy"] for run in device_runs]
-            cvs = [run["statistics"].get("coefficient_of_variation_percent") for run in device_runs]
-            cvs = [value for value in cvs if value is not None]
-            rows.append({
-                "device": device,
-                "label": f"{device} ({scale:g} A/{unit})",
-                "runs": len(device_runs),
-                "current": mean(item["mean_current_a"] for item in accuracies),
-                "error": mean(item["mean_absolute_error_a"] for item in accuracies),
-                "mape": mean(item["mean_absolute_percentage_error"] for item in accuracies),
-                "cv": mean(cvs) if cvs else None,
+            records.append({
+                "reference": accuracy["reference_current_a"],
+                "device": run["device"],
+                "unit": run["unit"],
+                "scale": accuracy["synthetic_scale_a_per_unit"],
+                "current": accuracy["mean_current_a"],
+                "error": accuracy["mean_absolute_error_a"],
+                "mape": accuracy["mean_absolute_percentage_error"],
+                "cv": run["statistics"].get("coefficient_of_variation_percent"),
             })
-        summaries[reference] = rows
+    if not records:
+        return {}
+    summary = pd.DataFrame.from_records(records).groupby(
+        ["reference", "device", "unit", "scale"], as_index=False
+    ).agg(
+        runs=("mape", "size"), current=("current", "mean"), error=("error", "mean"),
+        mape=("mape", "mean"), cv=("cv", "mean"),
+    )
+    summaries = {}
+    for row in summary.itertuples(index=False):
+        summaries.setdefault(row.reference, []).append({
+            "device": row.device,
+            "label": f"{row.device} ({row.scale:g} A/{row.unit})",
+            "runs": row.runs,
+            "current": row.current,
+            "error": row.error,
+            "mape": row.mape,
+            "cv": None if pd.isna(row.cv) else row.cv,
+        })
     return summaries
 
 
@@ -103,7 +132,13 @@ def main():
     actions.add_argument("--run-id", metavar="ID")
     actions.add_argument("--compare", choices=("greenlee", "entes", "circutor"), metavar="AMMETER")
     actions.add_argument("--accuracy", action="store_true")
+    parser.add_argument("--attempts", action="store_true", help="Stream attempts as JSON lines (requires --run-id)")
+    parser.add_argument("--csv", type=Path, help="Save a comparison table (requires --compare)")
     args = parser.parse_args()
+    if args.attempts and not args.run_id:
+        parser.error("--attempts requires --run-id")
+    if args.csv and not args.compare:
+        parser.error("--csv requires --compare")
 
     if args.list:
         runs = sorted(load_runs(), key=lambda run: run["finished_at_utc"], reverse=True)
@@ -116,10 +151,15 @@ def main():
 
     try:
         if args.run_id:
-            print(json.dumps(load_run(args.run_id), indent=2))
+            report = load_run(args.run_id)
+            if args.attempts:
+                for attempt in iter_attempts(report, RESULTS_DIR):
+                    print(json.dumps(attempt, ensure_ascii=False))
+            else:
+                print(json.dumps(report, indent=2))
             return
         if args.compare:
-            compare_runs(args.compare, load_runs())
+            compare_runs(args.compare, load_runs(), args.csv)
             return
         if args.accuracy:
             compare_accuracy(load_runs())

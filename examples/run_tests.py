@@ -1,5 +1,8 @@
 import argparse
 import math
+import sqlite3
+import sys
+from pathlib import Path
 
 from src.testing.test_framework import AmmeterTestFramework
 from src.utils.config import load_config
@@ -27,6 +30,8 @@ def main():
 
     framework = AmmeterTestFramework(config)
     devices = ("greenlee", "entes", "circutor") if args.ammeter == "all" else (args.ammeter,)
+    visualization = config["analysis"]["visualization"]
+    save_chart = visualization["enabled"] and "readings" in visualization["plot_types"]
     failed = False
     for device in devices:
         print(f"{device}:")
@@ -34,8 +39,10 @@ def main():
             device, args.count, args.duration, args.frequency, args.simulate_error_every
         )
         failed |= result["status"] == "failed"
-        for measurement in result["measurements"]:
+        for measurement in result.get("measurements", []):
             print(f"  {measurement}")
+        if "attempts_file" in result:
+            print(f"  {result['attempt_count']} attempts saved to {result['attempts_file']}")
         print("  statistics:")
         for name, value in result["statistics"].items():
             if value is None:
@@ -52,6 +59,17 @@ def main():
         print(f"    mean absolute percentage error: {accuracy['mean_absolute_percentage_error']}%")
         print(f"  status: {result['status']}")
         print(f"  saved: {result['file']}")
+        if save_chart and result["valid_sample_count"]:
+            output = Path(config["results_directory"]) / "visualizations" / f"run-{result['run_id']}.png"
+            try:
+                # Import the renderer only for runs that will generate a chart.
+                from src.testing.charts import save_readings_chart
+
+                save_readings_chart([result], Path(result["file"]).parent, output)
+            except (ImportError, OSError, RuntimeError, ValueError, sqlite3.Error) as error:
+                print(f"  Could not save chart: {error}", file=sys.stderr)
+            else:
+                print(f"  chart: {output}")
 
     return int(failed)
 

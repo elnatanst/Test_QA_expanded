@@ -1,0 +1,206 @@
+{
+  "run_id": "80a9018d-c348-4439-b42e-11e3a6bcf10a",
+  "device": "circutor",
+  "unit": "V\u00b7s",
+  "status": "success",
+  "started_at_utc": "2026-12-05T22:30:47.676108+00:00",
+  "finished_at_utc": "2026-12-05T22:30:47.681066+00:00",
+  "configuration": {
+    "count": 24,
+    "host": "127.0.0.1",
+    "port": 59490,
+    "command": "MEASURE_CIRCUTOR -get_measurement -current",
+    "client_timeout_seconds": 3,
+    "results_directory": "results",
+    "measurement": {
+      "sample_count": 10,
+      "voltage_v": [
+        0.1,
+        1.0
+      ],
+      "time_step_seconds": [
+        0.001,
+        0.01
+      ]
+    },
+    "statistical_metrics": [
+      "mean",
+      "median",
+      "standard_deviation",
+      "minimum",
+      "maximum"
+    ],
+    "error_every_n_attempts": 0,
+    "reference_current_a": 10.0,
+    "synthetic_scale_a_per_unit": 330.5785
+  },
+  "attempt_count": 24,
+  "valid_sample_count": 24,
+  "missed_schedule_count": 0,
+  "statistics": {
+    "mean": 0.034001698160175634,
+    "median": 0.031201807023291922,
+    "standard_deviation": 0.013936890185916057,
+    "minimum": 0.012386023331129868,
+    "maximum": 0.06346767849757497,
+    "coefficient_of_variation_percent": 40.988806265681134
+  },
+  "accuracy": {
+    "benchmark_type": "simulated",
+    "comparison_method": "per_sample_mape",
+    "reference_current_a": 10.0,
+    "synthetic_scale_a_per_unit": 330.5785,
+    "mean_current_a": 11.240230375243621,
+    "mean_error_a": 1.2402303752436215,
+    "mean_absolute_error_a": 3.5997441506039416,
+    "mean_absolute_percentage_error": 35.997441506039415
+  },
+  "attempts": [
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.00011387502308934927,
+      "measurement": "0.057778359374475875 V\u00b7s"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.0007860830228310078,
+      "measurement": "0.03120618960170537 V\u00b7s"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.0011739170004148036,
+      "measurement": "0.03515253320867548 V\u00b7s"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.001459000020986423,
+      "measurement": "0.04274291996374268 V\u00b7s"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.0017413330206181854,
+      "measurement": "0.02949895462652527 V\u00b7s"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.002005958027439192,
+      "measurement": "0.02768449615935165 V\u00b7s"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.0022534580202773213,
+      "measurement": "0.017021770938293088 V\u00b7s"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.002475292014423758,
+      "measurement": "0.04362411665307345 V\u00b7s"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.0026761250046547502,
+      "measurement": "0.022954167693889613 V\u00b7s"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.0028104580123908818,
+      "measurement": "0.05637590694416094 V\u00b7s"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.0029496250208467245,
+      "measurement": "0.02891381262961641 V\u00b7s"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.0030825830181129277,
+      "measurement": "0.042986087386203596 V\u00b7s"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.0032322920160368085,
+      "measurement": "0.012386023331129868 V\u00b7s"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.003364708012668416,
+      "measurement": "0.03608244187882031 V\u00b7s"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.0034886250214185566,
+      "measurement": "0.023376158131612073 V\u00b7s"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.0036290420102886856,
+      "measurement": "0.05256765038466433 V\u00b7s"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.00376737501937896,
+      "measurement": "0.0338304875529379 V\u00b7s"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.003897792019415647,
+      "measurement": "0.01767474203808462 V\u00b7s"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.0040268330194521695,
+      "measurement": "0.04192930073264429 V\u00b7s"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.004169874999206513,
+      "measurement": "0.01372084358789254 V\u00b7s"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.004307458002585918,
+      "measurement": "0.031197424444878472 V\u00b7s"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.004450500011444092,
+      "measurement": "0.06346767849757497 V\u00b7s"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.004573167010676116,
+      "measurement": "0.026549509394073557 V\u00b7s"
+    },
+    {
+      "scheduled_offset_seconds": null,
+      "actual_offset_seconds": 0.004694333008956164,
+      "measurement": "0.027319180690188873 V\u00b7s"
+    }
+  ],
+  "measurements": [
+    "0.057778359374475875 V\u00b7s",
+    "0.03120618960170537 V\u00b7s",
+    "0.03515253320867548 V\u00b7s",
+    "0.04274291996374268 V\u00b7s",
+    "0.02949895462652527 V\u00b7s",
+    "0.02768449615935165 V\u00b7s",
+    "0.017021770938293088 V\u00b7s",
+    "0.04362411665307345 V\u00b7s",
+    "0.022954167693889613 V\u00b7s",
+    "0.05637590694416094 V\u00b7s",
+    "0.02891381262961641 V\u00b7s",
+    "0.042986087386203596 V\u00b7s",
+    "0.012386023331129868 V\u00b7s",
+    "0.03608244187882031 V\u00b7s",
+    "0.023376158131612073 V\u00b7s",
+    "0.05256765038466433 V\u00b7s",
+    "0.0338304875529379 V\u00b7s",
+    "0.01767474203808462 V\u00b7s",
+    "0.04192930073264429 V\u00b7s",
+    "0.01372084358789254 V\u00b7s",
+    "0.031197424444878472 V\u00b7s",
+    "0.06346767849757497 V\u00b7s",
+    "0.026549509394073557 V\u00b7s",
+    "0.027319180690188873 V\u00b7s"
+  ]
+}

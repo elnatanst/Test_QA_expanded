@@ -30,7 +30,7 @@ The original client printed the response and did not return it to the test frame
 
 The original base class called `random.seed(time.time())` every time an emulator was created. Starting another emulator reset the shared sequence, making readings harder to reproduce.
 
-**Fix:** The per-instance reseeding was removed. `main.py` seeds once at startup using the value in `config/config.json`.
+**Fix:** The per-instance reseeding was removed. `main.py` seeds once at startup using the value in `config/config.yaml`.
 
 ## The logger did not write to its intended file
 
