@@ -6,13 +6,19 @@ This note accompanies the exercise requirements. It lists only problems found in
 
 The original `main.py` started Greenlee, ENTES, and CIRCUTOR on ports `5001`, `5002`, and `5003`, which did not match the documented ports. It then slept for five seconds and exited, stopping the daemon servers. The example requests were commented out and used incomplete commands.
 
-**Fix:** The servers now use the configured ports and commands, and the main process stays active until interrupted. The test runner sends the complete command for each selected ammeter.
+**Fix:** The servers now use the configured ports and commands, and the main process stays active until interrupted or a server reports a socket failure. The test runner sends the complete command for each selected ammeter.
 
 ## The server assumed one `recv` contained a complete command
 
 The original server compared one `recv(1024)` result with the full command. TCP can split a command across reads, so a valid request could be rejected. The server also had no read timeout, did not report unknown commands, and let measurement exceptions interrupt request handling.
 
 **Fix:** The client sends a newline-terminated command. The server reads until the newline or a timeout, returns clear errors for incomplete or unknown commands, and catches measurement failures. `SO_REUSEADDR` was added to make server restarts easier.
+
+## The example runner could not call the framework
+
+The starter framework used `Dict` in its return annotation without importing it. The example runner also called `run_test()` without the required meter argument.
+
+**Fix:** The completed interface uses the built-in `dict` annotation, and the runner passes the selected meter name along with its sampling settings. The new sampling, analysis, and reporting behavior is described in [IMPLEMENTED_FEATURES.md](IMPLEMENTED_FEATURES.md).
 
 ## The client printed responses instead of returning them
 
