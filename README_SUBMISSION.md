@@ -6,7 +6,7 @@ For the quick start, sample reports, and exercise documentation, see the [reposi
 
 ### 1. Start the ammeter servers
 
-Use Python 3.10 or later. From the project folder, start the servers and leave this terminal open:
+Use Python 3.10 or later. Install the dependencies in the Python environment you will use in both terminals, then start the servers from the project folder:
 
 ```sh
 python -m pip install -r requirements.txt
@@ -18,13 +18,13 @@ Greenlee listens on port `5000`, ENTES on `5001`, and CIRCUTOR on `5002`. If a s
 ### 2. Run measurements
 
 ```sh
-python -m examples.run_tests [options]
+python -m examples.run_tests --help
 ```
 
 | Option | Values | Default | Meaning |
 | --- | --- | --- | --- |
 | `--ammeter` | `all`, `greenlee`, `entes`, `circutor` | `all` | Run every ammeter or select one. |
-| `--count` | Integer | `1` | Number of readings per selected ammeter. Values below `1` are treated as `1`. |
+| `--count` | Integer | `1` | Number of attempts per selected ammeter in fixed-count mode. Values below `1` are treated as `1`. |
 | `--duration` | Positive seconds | Not set | Run timed sampling for this duration. Must be used with `--frequency`. |
 | `--frequency` | Positive readings per second (Hz) | Not set | Target sampling rate. Must be used with `--duration`. |
 | `--simulate-error-every` | Non-negative integer | `0` | Make every Nth attempt fail to demonstrate error handling; `0` disables simulation. |
@@ -54,7 +54,7 @@ Attempts are written to disk during collection. NumPy calculates the statistics 
 ### 3. View results in the CLI
 
 ```sh
-python -m examples.show_results [option]
+python -m examples.show_results --help
 ```
 
 Choose exactly one option:
@@ -66,11 +66,17 @@ Choose exactly one option:
 | `--compare AMMETER` | A table comparing every saved run for `greenlee`, `entes`, or `circutor`, including finish time, unit, and statistics. Add `--csv FILE` to write the comparison as CSV. |
 | `--accuracy` | Summary of saved simulated accuracy and consistency results, grouped by ammeter. |
 
-Examples:
+Run a measurement first, then list the saved reports:
 
 ```sh
 python -m examples.show_results --list
-python -m examples.show_results --run-id 93113654-2a46-40f4-9298-4c62937fc045
+```
+
+Copy a run ID from the list and replace `RUN_ID` in the examples below:
+
+```sh
+python -m examples.show_results --run-id RUN_ID
+python -m examples.show_results --run-id RUN_ID --attempts
 python -m examples.show_results --compare greenlee
 python -m examples.show_results --compare greenlee --csv greenlee.csv
 python -m examples.show_results --accuracy
@@ -83,7 +89,7 @@ With the default YAML settings, the runner writes a PNG for each completed meter
 To re-create a chart from a saved run or generate a chart across runs, use:
 
 ```sh
-python -m examples.visualize_results [option]
+python -m examples.visualize_results --help
 ```
 
 Choose exactly one option:
@@ -91,13 +97,13 @@ Choose exactly one option:
 | Option | What it charts | Output file |
 | --- | --- | --- |
 | `--run-id ID` | The valid samples from one saved run. | `results/visualizations/run-ID.png` by default. |
-| `--ammeter NAME` | Up to the 20 most recent runs for the selected meter, shown in different colors. | `results/visualizations/NAME.png` by default. |
+| `--ammeter NAME` | Up to the 20 most recent runs with valid readings for the selected meter, shown in different colors. | `results/visualizations/NAME.png` by default. |
 | `--accuracy` | A grouped chart of simulated mean absolute percentage error and coefficient of variation. | `results/visualizations/accuracy.png` by default. |
 
-Examples:
+Use the same run ID as above to re-create an individual chart:
 
 ```sh
-python -m examples.visualize_results --run-id 93113654-2a46-40f4-9298-4c62937fc045
+python -m examples.visualize_results --run-id RUN_ID
 python -m examples.visualize_results --ammeter greenlee
 python -m examples.visualize_results --accuracy
 ```
@@ -114,7 +120,7 @@ The client sends the command configured for each device. These are the default c
 | ENTES | 5001 | `MEASURE_ENTES -get_data` | random field `0.01–0.1 T` times calibration `500–2000 A/T` | A |
 | CIRCUTOR | 5002 | `MEASURE_CIRCUTOR -get_measurement -current` | ten random `0.1–1.0 V` samples times one random `0.001–0.01 s` interval | V·s |
 
-The old base class reseeded Python's shared random generator from the current time whenever an emulator was created, so results changed between starts and the last server constructor could reset the sequence. The fix is to remove that per-device reseeding and seed once from `config/config.yaml` in `main.py`, before starting any server. With the same seed and request order, restarting the app reproduces the same values. The runner groups its output by device. With the default count, the first readings are:
+The old base class reseeded Python's shared random generator from the current time whenever an emulator was created, so results changed between starts and the last server constructor could reset the sequence. The fix is to remove that per-device reseeding and seed once from `config/config.yaml` in `main.py`, before starting any server. With the same seed and request order, restarting the app reproduces the same values. The runner groups its output by device. If the first command after starting the servers is `python -m examples.run_tests`, the default seed and settings produce these first readings:
 
 ```text
 greenlee:
@@ -131,7 +137,7 @@ The accuracy comparison uses the reference current and synthetic scale values in
 
 ## TCP request and response
 
-Each command is sent as a UTF-8 line ending in `\n`. TCP is a stream, so the server reads chunks until it sees the newline. Without it, the server could wait indefinitely because it cannot tell whether more bytes will arrive. The configured receive timeout bounds the wait (two seconds by default); an incomplete request receives `ERROR: Incomplete command; newline required`. An unknown complete command receives `ERROR: Unknown command`.
+Each command is sent as a UTF-8 line ending in `\n`. TCP is a stream, so the server reads chunks until it sees the newline. Without it, the server could wait indefinitely because it cannot tell whether more bytes will arrive. The server waits up to two seconds by default for each chunk. If a request ends or times out without a newline, the server returns `ERROR: Incomplete command; newline required` when the connection is still writable. An unknown complete command receives `ERROR: Unknown command`.
 
 The server enables `SO_REUSEADDR` before binding its ports so it can restart promptly after shutdown.
 
@@ -151,9 +157,9 @@ Under `analysis`, `statistical_metrics` selects the reported statistics. The def
 
 The accuracy and consistency bonus is a simulated comparison using an illustrative 10 A reference and example scales in the configuration. The exercise does not provide calibration values or controlled reference measurements, so this result cannot establish real-world accuracy or identify the most accurate physical meter. A valid physical comparison needs equivalent inputs and verified calibration values for each meter.
 
-### 5. Run the project checks
+## Run the project checks
 
-The automated checks use Python's built-in `unittest`:
+After installing the dependencies, run the automated checks from the repository root. They use Python's built-in `unittest` and start no live TCP servers:
 
 ```sh
 python -m unittest discover -s tests -v

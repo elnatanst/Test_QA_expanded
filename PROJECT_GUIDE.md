@@ -15,7 +15,7 @@ The [README sample table](README.md#sample-results) links to one 24-reading JSON
 
 ## Automated checks
 
-Run the built-in test suite from the project folder:
+Install the dependencies using the [quick start](README.md#quick-start), then run the test suite from the project folder:
 
 ```sh
 python -m unittest discover -s tests -v

@@ -47,4 +47,4 @@ python -m unittest discover -s tests -v
 - [Exercise specification](Exam/ammeter-test-specification.md)
 - [Fixes to the supplied source code](Exam/SOURCE_CODE_FIXES.md)
 - [Implemented features and design decisions](Exam/IMPLEMENTED_FEATURES.md)
-- [Original starter README](Exam/STARTER_README.md)
+- [Original starter README](Exam/STARTER_README.md) (archived for reference)

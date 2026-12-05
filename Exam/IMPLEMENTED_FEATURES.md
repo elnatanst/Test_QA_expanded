@@ -4,7 +4,7 @@ The starter project on `main` supplied three TCP emulators and a stub for the te
 
 ## Follow one test run
 
-With the emulators running, try a short Greenlee test with one deliberately failed attempt:
+After starting the emulators using the [quick start](../README.md#quick-start), run a short Greenlee test with one deliberately failed attempt:
 
 ```sh
 python -m examples.run_tests --ammeter greenlee --duration 0.6 --frequency 5 --simulate-error-every 2
